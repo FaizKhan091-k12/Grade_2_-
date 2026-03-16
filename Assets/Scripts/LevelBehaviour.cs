@@ -9,7 +9,7 @@ public class LevelBehaviour : MonoBehaviour
     [SerializeField] TypewriterTMP typewriterTMP;
     [SerializeField] bool isLevelActive;
     [SerializeField] private Transform top, mainmiddle, ans1, ans2, ans3;
-
+    [SerializeField] private bool istextTyped;
 
     private void Awake()
     {
@@ -40,7 +40,14 @@ public class LevelBehaviour : MonoBehaviour
     void Middle()
     {
         mainmiddle.DOScale(Vector3.one, .5f).SetEase(Ease.OutBack);
-        typewriterTMP.TypeText(@"fn, x, fp= dks ns[kdj crkb, dh ;g Hkk""kk dk dkSu&lk lk/ku gS \", 12f, () => Ans1On());
+        if (istextTyped)
+        {
+            typewriterTMP.TypeText(@"fn, x, fp= dks ns[kdj crkb, dh ;g Hkk""kk dk dkSu&lk lk/ku gS \", 12f, () => Ans1On());
+        }
+        else
+        {
+            Ans1On();
+        }
     }
 
     public void Ans1On()

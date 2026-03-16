@@ -68,4 +68,9 @@ public class AudioManager : MonoBehaviour
       audioSource.Stop();
       audioSource.PlayOneShot(restart);
    }
+
+   public void StopAudio()
+   {
+      audioSource.Stop();
+   }
 }
